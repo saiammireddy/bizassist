@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizAssist - Your Business Partner</title>
+<meta name="description" content="Manage customers, orders and payments with BizAssist, an affordable business management assistant for small businesses.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#17243a}
+header{background:#102746;color:white;padding:19px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:#45d6a0}
+header small{color:#c5d5e9}
+main{max-width:1050px;margin:auto;padding:22px 16px}
+.welcome{margin-bottom:22px}
+.welcome h1{font-size:25px;margin-bottom:7px}
+.muted{color:#728096;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:20px 0}
+.tabs button{border:0;background:white;padding:12px 16px;border-radius:10px;color:#42516a;white-space:nowrap;font-weight:bold}
+.tabs button.active{background:#153c67;color:white}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:18px;border-radius:15px;border:1px solid #e6ebf2;margin-bottom:15px}
+.stat-number{font-size:26px;font-weight:800;margin-top:12px;color:#173c68}
+.stat-label{font-size:13px;color:#718096}
+.section-title{font-size:19px;margin-bottom:14px}
+input,select{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:9px;margin:7px 0 13px;font-size:15px;background:white}
+label{font-size:13px;font-weight:bold;color:#44536a}
+.primary{background:#1767b2;color:white;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;width:100%;font-size:15px}
+.secondary{background:#eaf2fa;color:#17538b;border:0;border-radius:8px;padding:9px 12px;font-weight:bold}
+.item{padding:13px 0;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.item:last-child{border:0}
+.tag{background:#e5f8ef;color:#12804d;padding:5px 9px;border-radius:20px;font-size:11px}
+.premium{background:#102746;color:white;border-radius:16px;padding:22px}
+.premium h2{color:#5ce1ae;margin-bottom:10px}
+.price{font-size:35px;font-weight:800;margin:12px 0}
+.premium li{margin:11px 0;font-size:14px}
+.hidden{display:none!important}
+.notice{background:#fff7df;color:#76520a;padding:12px;border-radius:9px;font-size:12px;line-height:1.5;margin-top:15px}
+footer{text-align:center;padding:25px;color:#8290a2;font-size:12px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Biz<span>Assist</span></div>
+ <small>Your business partner</small>
+</header>
+<main>
+ <div class="welcome">
+  <h1>Welcome to BizAssist 👋</h1>
+  <p class="muted">Manage your business, all in one place.</p>
+ </div>
+
+ <nav class="tabs">
+  <button class="active" onclick="show('dashboard',this)">Dashboard</button>
+  <button onclick="show('customers',this)">Customers</button>
+  <button onclick="show('orders',this)">Orders</button>
+  <button onclick="show('payments',this)">Payments</button>
+  <button onclick="show('plans',this)">Plans</button>
+ </nav>
+
+ <section id="dashboard">
+  <h2 class="section-title">Business overview</h2>
+  <div class="stats">
+   <div class="card"><div class="stat-label">Customers</div><div class="stat-number" id="customerCount">0</div></div>
+   <div class="card"><div class="stat-label">Total orders</div><div class="stat-number" id="orderCount">0</div></div>
+   <div class="card"><div class="stat-label">Revenue recorded</div><div class="stat-number" id="revenue">₹0</div></div>
+   <div class="card"><div class="stat-label">Pending payments</div><div class="stat-number" id="pending">₹0</div></div>
+  </div>
+  <div class="card">
+   <h2 class="section-title">Quick actions</h2>
+   <button class="primary" onclick="show('customers',document.querySelectorAll('.tabs button')[1])">+ Add a customer</button>
+   <br><br>
+   <button class="primary" onclick="show('orders',document.querySelectorAll('.tabs button')[2])">+ Create an order</button>
+  </div>
+  <div class="card">
+   <h2 class="section-title">Recent activity</h2>
+   <div id="activity" class="muted">Your activity will appear here.</div>
+  </div>
+ </section>
+
+ <section id="customers" class="hidden">
+  <div class="card">
+   <h2 class="section-title">Add a customer</h2>
+   <label>Customer name</label>
+   <input id="cname" placeholder="Enter customer name">
+   <label>Phone number</label>
+   <input id="cphone" type="tel" placeholder="Enter phone number">
+   <button class="primary" onclick="addCustomer()">Save customer</button>
+  </div>
+  <div class="card">
+   <h2 class="section-title">Your customers</h2>
+   <div id="customerList" class="muted">No customers yet.</div>
+  </div>
+ </section>
+
+ <section id="orders" class="hidden">
+  <div class="card">
+   <h2 class="section-title">Create an order</h2>
+   <label>Order description</label>
+   <input id="oname" placeholder="What did the customer order?">
+   <label>Amount (₹)</label>
+   <input id="amount" type="number" min="0" placeholder="Enter amount">
+   <label>Payment status</label>
+   <select id="ostatus"><option value="Pending">Pending</option><option value="Paid">Paid</option></select>
+   <button class="primary" onclick="addOrder()">Save order</button>
+  </div>
+  <div class="card">
+   <h2 class="section-title">Your orders</h2>
+   <div id="orderList" class="muted">No orders yet.</div>
+  </div>
+ </section>
+
+ <section id="payments" class="hidden">
+  <div class="card">
+   <h2 class="section-title">Payment summary</h2>
+   <div class="item"><span>Total collected</span><b id="collected">₹0</b></div>
+   <div class="item"><span>Still pending</span><b id="due">₹0</b></div>
+   <p class="muted" style="margin-top:12px">Record payments by updating an order's status in the Orders section. This is a manual tracking tool, not a payment gateway.</p>
+  </div>
+ </section>
+
+ <section id="plans" class="hidden">
+  <div class="card">
+   <h2>Free plan</h2>
+   <div class="price">₹0</div>
+   <p class="muted">Start managing your business for free.</p>
+   <br>
+   <ul><li>Customer management</li><li>Order tracking</li><li>Payment tracking</li><li>Basic dashboard</li></ul>
+   <br><span class="tag">Available now in prototype</span>
+  </div>
+  <div class="premium">
+   <h2>⭐ Premium plan</h2>
+   <div class="price">₹30 <small style="font-size:14px">/ month</small></div>
+   <p>More power for your growing business.</p>
+   <br>
+   <ul>
+    <li>Everything in Free</li>
+    <li>AI business assistant (planned)</li>
+    <li>Advanced business reports</li>
+    <li>Smart reminders</li>
+    <li>Advanced customer insights</li>
+   </ul>
+   <br>
+   <button class="primary" style="background:#43d6a2;color:#102746" onclick="alert('Premium subscriptions will be activated after secure payment integration.')">Get Premium</button>
+  </div>
+  <div class="notice">Premium is displayed for preview. No subscription or payment is collected yet.</div>
+ </section>
+ <div class="notice">Demo version: information is saved only in this browser on this device. Do not enter real or confidential customer information. Secure accounts and cloud storage will be added before public launch.</div>
+</main>
+<footer>© 2026 BizAssist · Your business, made simpler.</footer>
+
+<script>
+let customers=JSON.parse(localStorage.getItem('bizCustomers')||'[]');
+let orders=JSON.parse(localStorage.getItem('bizOrders')||'[]');
+
+function save(){
+ localStorage.setItem('bizCustomers',JSON.stringify(customers));
+ localStorage.setItem('bizOrders',JSON.stringify(orders));
+ render();
+}
+function show(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function addCustomer(){
+ let name=document.getElementById('cname').value.trim();
+ let phone=document.getElementById('cphone').value.trim();
+ if(!name){alert('Enter customer name');return}
+ customers.push({name,phone});
+ document.getElementById('cname').value='';
+ document.getElementById('cphone').value='';
+ save();
+ alert('Customer saved!');
+}
+function addOrder(){
+ let name=document.getElementById('oname').value.trim();
+ let amount=Number(document.getElementById('amount').value);
+ let status=document.getElementById('ostatus').value;
+ if(!name||!amount||amount<0){alert('Enter a description and valid amount');return}
+ orders.push({name,amount,status});
+ document.getElementById('oname').value='';
+ document.getElementById('amount').value='';
+ save();
+ alert('Order saved!');
+}
+function render(){
+ let paid=orders.filter(o=>o.status==='Paid').reduce((a,o)=>a+o.amount,0);
+ let due=orders.filter(o=>o.status==='Pending').reduce((a,o)=>a+o.amount,0);
+ document.getElementById('customerCount').textContent=customers.length;
+ document.getElementById('orderCount').textContent=orders.length;
+ document.getElementById('revenue').textContent='₹'+paid;
+ document.getElementById('pending').textContent='₹'+due;
+ document.getElementById('collected').textContent='₹'+paid;
+ document.getElementById('due').textContent='₹'+due;
+ document.getElementById('customerList').innerHTML=customers.length?customers.map(c=>'<div class="item"><b>'+escapeText(c.name)+'</b><span>'+escapeText(c.phone)+'</span></div>').join(''):'No customers yet.';
+ document.getElementById('orderList').innerHTML=orders.length?orders.map((o,i)=>'<div class="item"><span><b>'+escapeText(o.name)+'</b><br>₹'+o.amount+' · '+o.status+'</span><button class="secondary" onclick="togglePaid('+i+')">'+(o.status==='Paid'?'Mark pending':'Mark paid')+'</button></div>').join(''):'No orders yet.';
+ document.getElementById('activity').textContent=customers.length+' customers and '+orders.length+' orders recorded.';
+}
+function togglePaid(i){orders[i].status=orders[i].status==='Paid'?'Pending':'Paid';save()}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body>
+</html>
