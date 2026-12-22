@@ -153,7 +153,11 @@ footer{text-align:center;padding:25px;color:#8290a2;font-size:12px}
 <footer>© 2026 BizAssist · Your business, made simpler.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let customers=JSON.parse(localStorage.getItem('bizCustomers')||'[]');
+const supabaseClient = window.supabase.createClient(
+  'https://ubkvxnkwcjddkyfvzvfv.supabase.co/rest/v1/',
+  'sb_publishable_8Pt09Bf8ypspRw1v9FC6Xw_sWOV9uks'
+);
+ let customers=JSON.parse(localStorage.getItem('bizCustomers')||'[]');
 let orders=JSON.parse(localStorage.getItem('bizOrders')||'[]');
 
 function save(){
